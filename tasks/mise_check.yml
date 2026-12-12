@@ -9,7 +9,7 @@
   ansible.builtin.command:
     cmd: "{{ _hermes_mise_bin }} --version"
   become: true
-  become_user: "{{ _hermes_mise_user }}"
+  # become_user: "{{ _hermes_mise_user }}"
   register: _hermes_mise_version
   changed_when: false
   failed_when: false
@@ -37,5 +37,5 @@
     path: "{{ _hermes_install_dir }}"
     executable: "{{ _hermes_mise_bin }}"
   become: true
-  become_user: "{{ _hermes_mise_user }}"
+  # become_user: "{{ _hermes_mise_user }}"
   register: _hermes_mise_tools
