@@ -18,6 +18,8 @@
       - git
     state: present
     update_cache: true
+    update_cache_retries: 10          # ← ADDED (was default 5)
+    update_cache_retry_max_delay: 30  # ← ADDED (was default 12)
   become: true
   when:
     - hermes_install_build_tools | bool
