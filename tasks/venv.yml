@@ -10,7 +10,7 @@
     dest: /tmp/hermes-install-uv.sh
     mode: "0755"
   become: true
-  become_user: "{{ _hermes_mise_user }}"
+  # become_user: "{{ _hermes_mise_user }}"
   when: not (hermes_use_mise | bool)
 
 - name: Install uv to ~/.local/bin (no mise)
@@ -20,7 +20,7 @@
     UV_NO_CONFIG: "1"
     CARGO_HOME: "{{ _hermes_user_home }}/.cargo"
   become: true
-  become_user: "{{ _hermes_mise_user }}"
+  # become_user: "{{ _hermes_mise_user }}"
   args:
     creates: "{{ _hermes_user_home }}/.local/bin/uv"
   when: not (hermes_use_mise | bool)
@@ -35,7 +35,7 @@
     cmd: "{{ _hermes_uv_cmd }} venv {{ _hermes_venv }} --python {{ hermes_python_version }}"
     chdir: "{{ _hermes_install_dir }}"
   become: true
-  become_user: "{{ _hermes_mise_user }}"
+  # become_user: "{{ _hermes_mise_user }}"
   environment:
     UV_NO_CONFIG: "1"
   register: _hermes_venv_create
@@ -47,7 +47,7 @@
     cmd: "{{ _hermes_uv_cmd }} sync --extra all --locked"
     chdir: "{{ _hermes_install_dir }}"
   become: true
-  become_user: "{{ _hermes_mise_user }}"
+  # become_user: "{{ _hermes_mise_user }}"
   environment:
     UV_NO_CONFIG: "1"
     UV_PROJECT_ENVIRONMENT: "{{ _hermes_venv }}"
@@ -60,7 +60,7 @@
     cmd: "{{ _hermes_uv_cmd }} pip install --python {{ _hermes_venv }} -e '.[all]'"
     chdir: "{{ _hermes_install_dir }}"
   become: true
-  become_user: "{{ _hermes_mise_user }}"
+  # become_user: "{{ _hermes_mise_user }}"
   environment:
     UV_NO_CONFIG: "1"
   when: _hermes_uv_sync.rc != 0
