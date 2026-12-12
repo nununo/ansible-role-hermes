@@ -9,7 +9,7 @@
     cmd: "{{ _hermes_mise_exec }} npm install --silent"
     chdir: "{{ _hermes_install_dir }}"
   become: true
-  become_user: "{{ _hermes_mise_user }}"
+  # become_user: "{{ _hermes_mise_user }}"
   register: _hermes_npm_install
   changed_when: true
   failed_when: false
@@ -20,7 +20,7 @@
     cmd: "{{ _hermes_mise_exec }} npm install --silent"
     chdir: "{{ _hermes_install_dir }}/ui-tui"
   become: true
-  become_user: "{{ _hermes_mise_user }}"
+  # become_user: "{{ _hermes_mise_user }}"
   when: (_hermes_install_dir + '/ui-tui') is directory
   register: _hermes_tui_npm
   changed_when: true
@@ -32,7 +32,7 @@
     cmd: "{{ _hermes_mise_exec }} npx --yes playwright install chromium"
     chdir: "{{ _hermes_install_dir }}"
   become: true
-  become_user: "{{ _hermes_mise_user }}"
+  # become_user: "{{ _hermes_mise_user }}"
   when: not (hermes_skip_browser | bool)
   register: _hermes_playwright
   changed_when: true
